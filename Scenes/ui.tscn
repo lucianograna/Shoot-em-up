@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://yrfjqdxt55ek"]
+
+[ext_resource type="Script" uid="uid://dr1ks20158ovc" path="res://Scripts/vida.gd" id="1_jxero"]
+[ext_resource type="Texture2D" uid="uid://6r4vr517wuhe" path="res://Assets/Vida/vida_e_escudo3.png" id="2_2246s"]
+[ext_resource type="Texture2D" uid="uid://cug2s2sn24ysd" path="res://Assets/Vida/vida_e_escudo1.png" id="3_q7pk6"]
+[ext_resource type="Texture2D" uid="uid://b2ervsqtgyds7" path="res://Assets/Vida/vida_e_escudo2.png" id="4_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dytfrhobg46m0" path="res://Assets/Vida/vida_e_escudo4.png" id="5_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dsxua4tflh1ln" path="res://Assets/Vida/vida_e_escudo5.png" id="6_smcll"]
+
+[node name="Ui" type="CanvasLayer" unique_id=241078612]
+
+[node name="Vida" type="Control" parent="." unique_id=680442047]
+custom_minimum_size = Vector2(281, 35)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 281.0
+offset_bottom = 40.0
+script = ExtResource("1_jxero")
+
+[node name="MargemVida" type="MarginContainer" parent="Vida" unique_id=48873552]
+custom_minimum_size = Vector2(300, 35)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BarraVida" type="TextureProgressBar" parent="Vida/MargemVida" unique_id=1689658810]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_under = ExtResource("2_2246s")
+texture_progress = ExtResource("4_m78vo")
+
+[node name="BarraEscudo" type="TextureProgressBar" parent="Vida/MargemVida" unique_id=1463473816]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+fill_mode = 1
+texture_under = ExtResource("5_m78vo")
+texture_over = ExtResource("3_q7pk6")
+texture_progress = ExtResource("6_smcll")

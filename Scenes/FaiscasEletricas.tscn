@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ccyul7njsmhg0"]
+
+[ext_resource type="Shader" uid="uid://bbq67clohodl0" path="res://Shaders/particulas_raio.gdshader" id="1_euh5d"]
+[ext_resource type="Script" uid="uid://djrr1owbl04tt" path="res://Scripts/faiscas_elétricas.gd" id="1_pvp7g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onf1m"]
+shader = ExtResource("1_euh5d")
+
+[sub_resource type="Curve" id="Curve_5ixln"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Faiscas" type="CPUParticles2D" unique_id=921311390]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_onf1m")
+emitting = false
+amount = 6
+lifetime = 0.09999999999999999
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 350.0
+initial_velocity_max = 500.0
+damping_min = 400.0
+damping_max = 500.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_5ixln")
+script = ExtResource("1_pvp7g")

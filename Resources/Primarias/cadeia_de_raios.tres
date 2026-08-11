@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PrimariaData" format=3 uid="uid://pb361rhldjhm"]
+
+[ext_resource type="Script" uid="uid://bs80r45vfduo6" path="res://Resources/PrimariaData.gd" id="1_5253l"]
+
+[resource]
+script = ExtResource("1_5253l")
+nome = "Cadeia de Raios"
+cena_habilidade = "uid://dcvng3d5atusl"
+dano_base = 3.0
+cadencia_base = 5.0
+quantidade_saltos = 5
+metadata/_custom_type_script = "uid://bs80r45vfduo6"

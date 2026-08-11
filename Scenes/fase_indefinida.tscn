@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dt7guj8r4x7ut"]
+
+[ext_resource type="Script" uid="uid://cl5qdndjqaint" path="res://Scripts/Fase_indefinida/fase_indefinida.gd" id="1_5p4kr"]
+[ext_resource type="Texture2D" uid="uid://dcw5xcv5g0n5p" path="res://Assets/fase_indefinida/fundo_agua.png" id="1_cq7l2"]
+[ext_resource type="Script" uid="uid://cktjkjyw7ivcn" path="res://Scripts/Fase_indefinida/spawner_indefinida.gd" id="2_fw2bd"]
+[ext_resource type="Script" uid="uid://cps3aejcob1ks" path="res://Resources/OndaData.gd" id="3_ds3y1"]
+[ext_resource type="Resource" uid="uid://005ifqqsmn3b" path="res://Resources/Ondas/onda_basica.tres" id="4_2q620"]
+[ext_resource type="Texture2D" uid="uid://cfn2cfs8iqdr5" path="res://Assets/fase_indefinida/nuvens1.png" id="4_efuq8"]
+[ext_resource type="Texture2D" uid="uid://cqj01cb0snted" path="res://Assets/fase_indefinida/nuvem2.png" id="5_gw3gf"]
+[ext_resource type="Texture2D" uid="uid://daiw73yptjjlx" path="res://Assets/fase_indefinida/chuva.png" id="6_aw74n"]
+[ext_resource type="Script" uid="uid://di0uhovknscj3" path="res://Scripts/Fase_indefinida/chuva.gd" id="7_sl6av"]
+[ext_resource type="Script" uid="uid://bn3jg5fqb45p3" path="res://Scripts/Fase_indefinida/relampago.gd" id="8_sl6av"]
+
+[node name="FaseIndefinida" type="Node2D" unique_id=2131065249]
+script = ExtResource("1_5p4kr")
+
+[node name="Spawner" type="Node" parent="." unique_id=728234502]
+script = ExtResource("2_fw2bd")
+ondas = Array[ExtResource("3_ds3y1")]([ExtResource("4_2q620"), ExtResource("4_2q620"), ExtResource("4_2q620"), ExtResource("4_2q620")])
+limite_esquerda = 40.0
+limite_direita = 640.0
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=1067806562]
+wait_time = 0.5
+autostart = true
+
+[node name="Mar" type="Parallax2D" parent="." unique_id=2057951695]
+repeat_size = Vector2(720, 1280)
+autoscroll = Vector2(0, 10)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Mar" unique_id=931206959]
+texture_filter = 2
+position = Vector2(278, 482)
+texture = ExtResource("1_cq7l2")
+metadata/_edit_lock_ = true
+
+[node name="Nuvem2" type="Parallax2D" parent="." unique_id=529673885]
+repeat_size = Vector2(840, 1280)
+autoscroll = Vector2(0, 30)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Nuvem2" unique_id=939998872]
+position = Vector2(360, 720)
+texture = ExtResource("5_gw3gf")
+
+[node name="Nuvens1" type="Parallax2D" parent="." unique_id=435207584]
+repeat_size = Vector2(840, 1280)
+autoscroll = Vector2(0, 300)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Nuvens1" unique_id=1145272940]
+position = Vector2(360, 720)
+texture = ExtResource("4_efuq8")
+
+[node name="Chuva" type="GPUParticles2D" parent="." unique_id=1666782046]
+z_index = 20
+position = Vector2(373, 19)
+texture = ExtResource("6_aw74n")
+script = ExtResource("7_sl6av")
+opacidade = 0.33799999999999997
+
+[node name="Relampago" type="ColorRect" parent="." unique_id=1067089990]
+z_index = 20
+custom_minimum_size = Vector2(1000, 2000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -361.0
+offset_right = 854.0
+offset_bottom = 1639.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.62062895, 0.72501415, 0.8718662, 1)
+script = ExtResource("8_sl6av")
+cor_filtro_escuro = Color(0.13833079, 0.21439525, 0.32696652, 1)
+escuridao_base = 0.267
+metadata/_edit_lock_ = true
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]

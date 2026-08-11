@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://vgjb207uywdy"]
+
+[ext_resource type="Shader" uid="uid://bbq67clohodl0" path="res://Shaders/particulas_raio.gdshader" id="1_5ixln"]
+[ext_resource type="Script" uid="uid://bcki7pwc1limo" path="res://Scripts/faiscas.gd" id="2_n04ns"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n04ns"]
+shader = ExtResource("1_5ixln")
+
+[sub_resource type="Curve" id="Curve_5ixln"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_n04ns"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 0.34901962, 0, 0.8, 1, 0.3, 0, 0, 1, 0, 0, 0.8, 1, 1, 1, 1)
+
+[node name="Faiscas" type="CPUParticles2D" unique_id=921311390]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_n04ns")
+emitting = false
+amount = 9
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 350.0
+initial_velocity_max = 500.0
+damping_min = 400.0
+damping_max = 500.0
+scale_amount_min = 6.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_5ixln")
+color_ramp = SubResource("Gradient_n04ns")
+script = ExtResource("2_n04ns")
+direcao_fixa = 4
+desaceleracao = 500.0
+cor_1_ignicao = Color(1, 0.34901962, 0, 0.8)
+cor_2_voo = Color(1, 0.34901962, 0, 1)
+cor_3_resfriamento = Color(1, 0, 0, 0.8)

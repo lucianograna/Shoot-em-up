@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dcvng3d5atusl"]
+
+[ext_resource type="Script" uid="uid://caeupi6y5f422" path="res://Scripts/raio.gd" id="1_weoq2"]
+[ext_resource type="Shader" uid="uid://7n5gon3ablv6" path="res://Shaders/CadeiaDeRaios.gdshader" id="2_vyxek"]
+[ext_resource type="Texture2D" uid="uid://djayw72kghto8" path="res://Assets/Efeitos/particulas_raio.png" id="3_n7yvm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyxek"]
+shader = ExtResource("2_vyxek")
+shader_parameter/resolucao_pixel = Vector2(8, 8)
+shader_parameter/passos_de_cor = 4.0
+shader_parameter/velocidade_offset = 1.0
+shader_parameter/cor_nucleo = Color(1, 1, 1, 1)
+shader_parameter/cor_aura = Color(0.2, 0.6, 1, 1)
+shader_parameter/largura_nucleo = 0.1110000052725
+shader_parameter/intensidade_nucleo = 0.9670000459325
+shader_parameter/intensidade_glow = 3.0
+shader_parameter/velocidade_ruido = 15.110000717725
+shader_parameter/frequencia_ruido = 1.0
+
+[sub_resource type="Curve" id="Curve_kc3cf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.075, 0.6067416), 0.0, 0.0, 0, 0, Vector2(0.099999994, 0.1685394), 0.0, 0.0, 0, 0, Vector2(0.145, 0.61797756), 0.0, 0.0, 0, 0, Vector2(0.17999999, 0.6966293), 0.0, 0.0, 0, 0, Vector2(0.21, 0.13483155), 0.0, 0.0, 0, 0, Vector2(0.21999998, 0.46067423), 0.0, 0.0, 0, 0, Vector2(0.24999999, 0.6741574), 0.0, 0.0, 0, 0, Vector2(0.26999998, 0.11235964), 0.0, 0.0, 0, 0, Vector2(0.31, 0.32584274), 0.0, 0.0, 0, 0, Vector2(0.35000002, 0.42696637), 0.0, 0.0, 0, 0, Vector2(0.36, 0.04494381), 0.0, 0.0, 0, 0, Vector2(0.40999997, 0.55056185), 0.0, 0.0, 0, 0, Vector2(0.44, 0.46067423), 0.0, 0.0, 0, 0, Vector2(0.48500997, 0.19101131), 0.0, 0.0, 0, 0, Vector2(0.51, 0.50561804), -0.19261631, -0.19261631, 0, 0, Vector2(0.55499995, 0.55056185), 0.0, 0.0, 0, 0, Vector2(0.565, 0.033707857), 0.0, 0.0, 0, 0, Vector2(0.60999995, 0.48314613), 0.0, 0.0, 0, 0, Vector2(0.635, 0.25842702), 0.0, 0.0, 0, 0, Vector2(0.655, 0.61797756), 1.0214512, 1.0214512, 0, 0, Vector2(0.69, 0.4044944), 0.0, 0.0, 0, 0, Vector2(0.73499995, 0.6067416), 0.0, 0.0, 0, 0, Vector2(0.74500996, 0.08988774), 0.0, 0.0, 0, 0, Vector2(0.80499995, 0.70786524), 0.0, 0.0, 0, 0, Vector2(0.815, 0.23595512), 0.0, 0.0, 0, 0, Vector2(0.85499996, 0.64044946), 0.0, 0.0, 0, 0, Vector2(0.88, 0.123595595), 0.0, 0.0, 0, 0, Vector2(0.93499994, 0.47191018), 0.0, 0.0, 0, 0, Vector2(0.98, 0.123595595), 0.0, 0.0, 0, 0]
+point_count = 30
+
+[sub_resource type="Gradient" id="Gradient_n7yvm"]
+interpolation_mode = 1
+colors = PackedColorArray(0.2, 0.6, 1, 1, 0.2, 0.6, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5b2ff"]
+shader = ExtResource("2_vyxek")
+shader_parameter/resolucao_pixel = Vector2(8, 8)
+shader_parameter/passos_de_cor = 4.0
+shader_parameter/velocidade_offset = 1.0
+shader_parameter/cor_nucleo = Color(1, 1, 1, 1)
+shader_parameter/cor_aura = Color(0.2, 0.6, 1, 1)
+shader_parameter/largura_nucleo = 0.11200000462148
+shader_parameter/intensidade_nucleo = 0.9670000459325
+shader_parameter/intensidade_glow = 3.000000095
+shader_parameter/velocidade_ruido = 15.0000007125
+shader_parameter/frequencia_ruido = 1.0
+
+[sub_resource type="Curve" id="Curve_vyxek"]
+_data = [Vector2(0.010000005, 0.15730345), 0.0, 0.0, 0, 0, Vector2(0.075, 0.1685394), 0.0, 0.0, 0, 0, Vector2(0.145, 0.22471917), 0.0, 0.0, 0, 0, Vector2(0.21499999, 0.1460675), 0.0, 0.0, 0, 0, Vector2(0.29000002, 0.20224726), 0.0, 0.0, 0, 0, Vector2(0.40499997, 0.24719107), 0.0, 0.0, 0, 0, Vector2(0.515, 0.1685394), 0.0, 0.0, 0, 0, Vector2(0.575, 0.28089893), 0.0, 0.0, 0, 0, Vector2(0.66499996, 0.22471917), 0.0, 0.0, 0, 0, Vector2(0.73999995, 0.30337083), 0.0, 0.0, 0, 0, Vector2(0.835, 0.19101131), 0.0, 0.0, 0, 0, Vector2(0.93999994, 0.1460675), 0.0, 0.0, 0, 0]
+point_count = 12
+
+[sub_resource type="Gradient" id="Gradient_diry6"]
+interpolation_mode = 1
+colors = PackedColorArray(0.2, 0.6, 1, 1, 0.2, 0.6, 1, 1)
+
+[node name="CadeiaDeRaios" type="Node2D" unique_id=1226892866]
+script = ExtResource("1_weoq2")
+fps_animacao_raio = 12.0
+tamanho_pixel_snap = 4.0
+largura_base_line = 15.0
+largura_base_rebarbas = 10.0
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1668312424]
+z_index = 11
+texture_filter = 1
+material = SubResource("ShaderMaterial_vyxek")
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 12.0
+width_curve = SubResource("Curve_kc3cf")
+gradient = SubResource("Gradient_n7yvm")
+texture = ExtResource("3_n7yvm")
+texture_mode = 1
+
+[node name="Line2D_Rebarbas" type="Line2D" parent="Line2D" unique_id=2032755438]
+z_index = 11
+texture_filter = 1
+material = SubResource("ShaderMaterial_5b2ff")
+width = 12.0
+width_curve = SubResource("Curve_vyxek")
+gradient = SubResource("Gradient_diry6")
+texture = ExtResource("3_n7yvm")
+texture_mode = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1343229936]
+wait_time = 0.054
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

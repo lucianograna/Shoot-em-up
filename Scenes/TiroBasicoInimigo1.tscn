@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ep48lwqcaucp"]
+
+[ext_resource type="Script" uid="uid://2scn76vfuy3e" path="res://Scripts/tiro_básico_inimigo_1.gd" id="1_flgmp"]
+[ext_resource type="Shader" uid="uid://cdni0merf65gv" path="res://Shaders/TiroBasicoInimigo1.gdshader" id="2_fe8de"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5dvk"]
+size = Vector2(3, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fe8de"]
+shader = ExtResource("2_fe8de")
+shader_parameter/cor_nucleo = Color(3.5, 3, 3, 1)
+shader_parameter/cor_borda = Color(3, 0.1, 0.2, 1)
+shader_parameter/espessura_nucleo_px = 2.0
+shader_parameter/suavidade_borda = 0.5
+
+[node name="TiroBásicoIminigo1" type="Area2D" unique_id=946806041]
+collision_layer = 8
+script = ExtResource("1_flgmp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=50693552]
+shape = SubResource("RectangleShape2D_c5dvk")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=895910425]
+material = SubResource("ShaderMaterial_fe8de")
+points = PackedVector2Array(0, 0, 0, 30)
+width = 5.0
+texture_mode = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

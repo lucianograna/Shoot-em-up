@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c7ll4iwo623mv"]
+
+[ext_resource type="PackedScene" uid="uid://quunehtsv64q" path="res://Scenes/NaveJogador.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dmggn81i4liyq" path="res://Scenes/fase_1.tscn" id="2_kry3j"]
+[ext_resource type="Script" uid="uid://uohchyw7mcr2" path="res://Scripts/gerenciador_de_fases.gd" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://d4klb62yehppu" path="res://Scripts/camera.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://yrfjqdxt55ek" path="res://Scenes/ui.tscn" id="5_kry3j"]
+
+[node name="Main" type="Node2D" unique_id=213839508]
+
+[node name="GerenciadorDeFases" type="Node" parent="." unique_id=1856095565]
+script = ExtResource("3_jjvhh")
+fases = Array[PackedScene]([ExtResource("2_kry3j")])
+
+[node name="FaseContainer" type="Node" parent="GerenciadorDeFases" unique_id=1582909030]
+
+[node name="NaveJogador" parent="." unique_id=642862127 instance=ExtResource("1_bo1nx")]
+position = Vector2(360, 1000)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=544757456 node_paths=PackedStringArray("alvo")]
+position = Vector2(360, 640)
+script = ExtResource("4_jjvhh")
+alvo = NodePath("../NaveJogador")
+
+[node name="Ui" parent="." unique_id=241078612 instance=ExtResource("5_kry3j")]

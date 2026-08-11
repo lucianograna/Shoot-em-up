@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://pjki3lbi6w8n"]
+
+[ext_resource type="Script" uid="uid://b3qkkx31r8chd" path="res://lança_chamas.gd" id="1_3gdgd"]
+[ext_resource type="Shader" uid="uid://da73b3oi66bvp" path="res://Shaders/lança_chamas.gdshader" id="2_e688g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5m2h"]
+shader = ExtResource("2_e688g")
+shader_parameter/cor_inicio = Color(1, 0.95, 0.4, 1)
+shader_parameter/cor_meio = Color(1, 0.3, 0, 1)
+shader_parameter/cor_fim = Color(0.1, 0.1, 0.1, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_e688g"]
+interpolation_mode = 1
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.111111104)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i5m2h"]
+gradient = SubResource("Gradient_e688g")
+width = 2
+height = 2
+fill = 1
+fill_from = Vector2(0.49130434, 0.526087)
+fill_to = Vector2(0.9217391, 0.9)
+
+[sub_resource type="Curve" id="Curve_e688g"]
+_limits = [0.0, 6.5168533, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.05319149, 0.8054538), 0.0, 0.0, 0, 0, Vector2(0.13297874, 0.73223114), 3.2390435, 3.2390435, 0, 0, Vector2(0.17021278, 1.8305769), 0.0, 0.0, 0, 0, Vector2(0.2287234, 1.0983462), 0.0, 0.0, 0, 0, Vector2(0.28723404, 2.1234694), 0.0, 0.0, 0, 0, Vector2(0.3829787, 1.7573538), -0.88812566, -0.88812566, 0, 0, Vector2(0.43085107, 3.2950382), 0.0, 0.0, 0, 0, Vector2(0.49999997, 2.1966925), 0.0, 0.0, 0, 0, Vector2(0.5478723, 3.2950382), 0.0, 0.0, 0, 0, Vector2(0.6010638, 1.9770231), 0.0, 0.0, 0, 0, Vector2(0.64893615, 3.0753694), 0.0, 0.0, 0, 0, Vector2(0.71808505, 2.0502462), 0.0, 0.0, 0, 0, Vector2(0.7234042, 4.3933845), 0.0, 0.0, 0, 0, Vector2(0.76063824, 5.638177), 0.0, 0.0, 0, 0, Vector2(0.8138297, 4.173715), 0.0, 0.0, 0, 0, Vector2(0.8882978, 4.6130533), 0.0, 0.0, 0, 0, Vector2(0.94148934, 3.148592), 0.0, 0.0, 0, 0, Vector2(1, 0.21966934), 0.0, 0.0, 0, 0]
+point_count = 19
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e688g"]
+radius = 40.0
+height = 400.0
+
+[node name="LançaChamas" type="Node2D" unique_id=1899081128]
+script = ExtResource("1_3gdgd")
+metadata/_edit_lock_ = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=921311390]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_i5m2h")
+position = Vector2(0, 20)
+amount = 100
+texture = SubResource("GradientTexture2D_i5m2h")
+lifetime = 0.3
+fixed_fps = 12
+direction = Vector2(0, -1)
+spread = 10.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 841.58
+initial_velocity_max = 1000.0
+linear_accel_min = -100.0
+damping_min = 400.0
+damping_max = 500.0
+scale_amount_min = 10.9
+scale_amount_max = 21.85
+scale_amount_curve = SubResource("Curve_e688g")
+hue_variation_min = 0.54
+hue_variation_max = 1.0
+metadata/_edit_lock_ = true
+
+[node name="Muzzle" type="Node2D" parent="." unique_id=961707442]
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=2146207674]
+wait_time = 0.767
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2097877114]
+position = Vector2(0, -147)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=241068786]
+position = Vector2(1, -54)
+shape = SubResource("CapsuleShape2D_e688g")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_entered"]

@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://quunehtsv64q"]
+
+[ext_resource type="Texture2D" uid="uid://bl456c5tkvmx8" path="res://Assets/Naves/nave_jogador.png" id="1_a0ef6"]
+[ext_resource type="Script" uid="uid://bckwf2t7aisoj" path="res://Scripts/nave_jogador.gd" id="1_sc6ys"]
+[ext_resource type="Script" uid="uid://dx3do0m6gnbq6" path="res://Scripts/efeito_mov.gd" id="3_8afi1"]
+[ext_resource type="Script" uid="uid://dda8etd6swksw" path="res://Scripts/faiscas_nave.gd" id="3_x3i3f"]
+[ext_resource type="Script" uid="uid://c8bkromvr2b8r" path="res://Scripts/inst_tiro_básico_jogador.gd" id="3_x4bs6"]
+[ext_resource type="Script" uid="uid://bmh27hr8s48xt" path="res://Scripts/primaria.gd" id="4_ky22s"]
+[ext_resource type="Script" uid="uid://bs80r45vfduo6" path="res://Resources/PrimariaData.gd" id="5_fkndx"]
+[ext_resource type="Script" uid="uid://bjj0kceact18y" path="res://Scripts/iluminacao_faisca.gd" id="6_2xv38"]
+[ext_resource type="Resource" uid="uid://pb361rhldjhm" path="res://Resources/Primarias/cadeia_de_raios.tres" id="6_ky22s"]
+[ext_resource type="Resource" uid="uid://c2ylhpql8aqm2" path="res://Resources/Primarias/lanca_chamas.tres" id="7_fkndx"]
+[ext_resource type="Script" uid="uid://cgld1sx0gxyc0" path="res://Scripts/reflexo_propulsores.gd" id="8_fwiqe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8afi1"]
+radius = 34.0
+height = 68.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4tjse"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_313ab"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ire07"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 0.6, 0.2, 1, 0.4, 0.05, 0, 0, 1, 0.33333334, 0, 0.6666667, 1, 1, 1, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yyc6i"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_bvpf4"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_701af"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 0.6, 0.2, 1, 0.4, 0.05, 0, 0, 1, 0.33333334, 0, 0.6666667, 1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8afi1"]
+atlas = ExtResource("1_a0ef6")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nofwa"]
+atlas = ExtResource("1_a0ef6")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xv38"]
+atlas = ExtResource("1_a0ef6")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3i3f"]
+atlas = ExtResource("1_a0ef6")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nofwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8afi1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nofwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xv38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3i3f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_2xv38"]
+colors = PackedColorArray(1, 0.6, 0.2, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nofwa"]
+gradient = SubResource("Gradient_2xv38")
+width = 100
+height = 100
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.51304346, 0.50869566)
+fill_to = Vector2(0.4869565, 0)
+
+[node name="NaveJogador" type="Area2D" unique_id=2042748663 groups=["jogador"]]
+z_index = 1
+collision_mask = 10
+script = ExtResource("1_sc6ys")
+multiplicador_impulso = 1.4
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207893211]
+shape = SubResource("CapsuleShape2D_8afi1")
+metadata/_edit_lock_ = true
+
+[node name="JatoEsquerdo" type="Marker2D" parent="." unique_id=681354267]
+position = Vector2(-11, 36)
+
+[node name="FaiscasNave" type="CPUParticles2D" parent="JatoEsquerdo" unique_id=1541922753]
+z_index = 100
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_4tjse")
+emitting = false
+amount = 200
+lifetime = 0.4
+local_coords = true
+direction = Vector2(0, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 350.0
+damping_min = 100.0
+damping_max = 200.0
+scale_amount_min = 6.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_313ab")
+color_ramp = SubResource("Gradient_ire07")
+script = ExtResource("3_x3i3f")
+pos_cor_2 = 0.2
+pos_cor_3 = 0.6
+cor_4_extincao = Color(0.4, 0.05, 0, 0)
+
+[node name="JatoDireito" type="Marker2D" parent="." unique_id=579551708]
+position = Vector2(12, 35)
+
+[node name="FaiscasNave" type="CPUParticles2D" parent="JatoDireito" unique_id=48350896]
+z_index = 100
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_yyc6i")
+emitting = false
+amount = 200
+lifetime = 0.4
+local_coords = true
+direction = Vector2(0, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 350.0
+damping_min = 100.0
+damping_max = 200.0
+scale_amount_min = 6.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_bvpf4")
+color_ramp = SubResource("Gradient_701af")
+script = ExtResource("3_x3i3f")
+pos_cor_2 = 0.2
+pos_cor_3 = 0.6
+cor_4_extincao = Color(0.4, 0.05, 0, 0)
+
+[node name="TiroBásico" type="Node" parent="." unique_id=240819482]
+script = ExtResource("3_x4bs6")
+
+[node name="Timer" type="Timer" parent="TiroBásico" unique_id=347095176]
+
+[node name="Primaria" type="Node" parent="." unique_id=1546299604]
+script = ExtResource("4_ky22s")
+lista_habilidades = Array[ExtResource("5_fkndx")]([ExtResource("6_ky22s"), ExtResource("7_fkndx")])
+
+[node name="Timer" type="Timer" parent="Primaria" unique_id=352993953]
+
+[node name="Escudo" type="Node" parent="." unique_id=1943877023]
+
+[node name="Utilitaria" type="Node" parent="." unique_id=1850708146]
+
+[node name="Ultimate" type="Node" parent="." unique_id=1555447104]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1891972149]
+script = ExtResource("6_2xv38")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="CanvasGroup" unique_id=798105929]
+light_mask = 2
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nofwa")
+autoplay = "default"
+script = ExtResource("3_8afi1")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasGroup" unique_id=313364571]
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_nofwa")
+
+[node name="ReflexoPropulsores" type="PointLight2D" parent="." unique_id=104791300]
+position = Vector2(-2, -6)
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_nofwa")
+script = ExtResource("8_fwiqe")

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://obw1hq8dhand"]
+
+[ext_resource type="Texture2D" uid="uid://c5iy17qt0k2h5" path="res://Assets/Efeitos/explosao90-Sheet-Sheet.png" id="1_3ijbb"]
+[ext_resource type="Script" uid="uid://b71u7ppyd0ih5" path="res://Scripts/explosao.gd" id="2_3ijbb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2uc8u"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpbwi"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(90, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vofw"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(180, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3a64"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(0, 90, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkos5"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(90, 90, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16mle"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(180, 90, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml24b"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(0, 180, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de4qc"]
+atlas = ExtResource("1_3ijbb")
+region = Rect2(90, 180, 90, 90)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_de4qc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2uc8u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpbwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vofw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3a64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkos5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16mle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml24b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de4qc")
+}],
+"loop": false,
+"name": &"explosao",
+"speed": 20.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_3ijbb"]
+offsets = PackedFloat32Array(0.10240964, 1)
+colors = PackedColorArray(1, 0.5176471, 0.14901961, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2uc8u"]
+gradient = SubResource("Gradient_3ijbb")
+width = 160
+height = 160
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5217391)
+fill_to = Vector2(0.8173913, 0.1826087)
+
+[node name="Explosao" type="AnimatedSprite2D" unique_id=1962796764]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_de4qc")
+animation = &"explosao"
+autoplay = "explosao"
+script = ExtResource("2_3ijbb")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1878605636]
+color = Color(1, 0.5176471, 0.14901961, 1)
+texture = SubResource("GradientTexture2D_2uc8u")
+offset = Vector2(0.5, 0.5)

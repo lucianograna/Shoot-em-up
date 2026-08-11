@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dmggn81i4liyq"]
+
+[ext_resource type="Script" uid="uid://b3ty2fe3mu6du" path="res://Scripts/fase_1/spawner_1.gd" id="1_hffw0"]
+[ext_resource type="Script" uid="uid://cps3aejcob1ks" path="res://Resources/OndaData.gd" id="2_68bho"]
+[ext_resource type="Resource" uid="uid://005ifqqsmn3b" path="res://Resources/Ondas/onda_basica.tres" id="3_ge8mc"]
+[ext_resource type="Texture2D" uid="uid://2mu3huulvxn0" path="res://Assets/fase_1/fundo_agua_dia.png" id="4_8t630"]
+[ext_resource type="Script" uid="uid://bn3jg5fqb45p3" path="res://Scripts/Fase_indefinida/relampago.gd" id="7_xp7xs"]
+
+[node name="Fase1" type="Node2D" unique_id=2131065249]
+
+[node name="Spawner" type="Node" parent="." unique_id=728234502]
+script = ExtResource("1_hffw0")
+ondas = Array[ExtResource("2_68bho")]([ExtResource("3_ge8mc"), ExtResource("3_ge8mc"), ExtResource("3_ge8mc"), ExtResource("3_ge8mc")])
+limite_esquerda = 40.0
+limite_direita = 640.0
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=1067806562]
+wait_time = 0.5
+autostart = true
+
+[node name="Mar" type="Parallax2D" parent="." unique_id=2057951695]
+repeat_size = Vector2(720, 1280)
+autoscroll = Vector2(0, 10)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Mar" unique_id=931206959]
+texture_filter = 2
+position = Vector2(278, 482)
+texture = ExtResource("4_8t630")
+metadata/_edit_lock_ = true
+
+[node name="Nuvem2" type="Parallax2D" parent="." unique_id=529673885]
+visible = false
+repeat_size = Vector2(840, 1280)
+autoscroll = Vector2(0, 30)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Nuvem2" unique_id=939998872]
+position = Vector2(360, 720)
+
+[node name="Nuvens1" type="Parallax2D" parent="." unique_id=435207584]
+visible = false
+repeat_size = Vector2(840, 1280)
+autoscroll = Vector2(0, 300)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Nuvens1" unique_id=1145272940]
+position = Vector2(360, 720)
+
+[node name="Relampago" type="ColorRect" parent="." unique_id=1067089990]
+visible = false
+z_index = 20
+custom_minimum_size = Vector2(1000, 2000)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -361.0
+offset_right = 854.0
+offset_bottom = 1639.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.62062895, 0.72501415, 0.8718662, 1)
+script = ExtResource("7_xp7xs")
+cor_filtro_escuro = Color(0.13833079, 0.21439525, 0.32696652, 1)
+escuridao_base = 0.267
+metadata/_edit_lock_ = true
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]

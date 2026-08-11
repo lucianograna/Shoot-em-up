@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OndaData" format=3 uid="uid://005ifqqsmn3b"]
+
+[ext_resource type="Script" uid="uid://cps3aejcob1ks" path="res://Resources/OndaData.gd" id="1_1o66d"]
+[ext_resource type="Script" uid="uid://bbexuwtrd6s16" path="res://Resources/InimigoData.gd" id="1_4jedv"]
+[ext_resource type="Resource" uid="uid://b0xw5vvi51m71" path="res://Resources/Inimigos/basico_lv1.tres" id="2_qga7d"]
+
+[resource]
+script = ExtResource("1_1o66d")
+inimigos_possiveis = Array[ExtResource("1_4jedv")]([ExtResource("2_qga7d")])
+metadata/_custom_type_script = "uid://cps3aejcob1ks"

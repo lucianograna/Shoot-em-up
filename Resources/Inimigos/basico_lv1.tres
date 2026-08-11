@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="InimigoData" format=3 uid="uid://b0xw5vvi51m71"]
+
+[ext_resource type="Script" uid="uid://bbexuwtrd6s16" path="res://Resources/InimigoData.gd" id="1_gsowc"]
+[ext_resource type="PackedScene" uid="uid://ep48lwqcaucp" path="res://Scenes/TiroBasicoInimigo1.tscn" id="1_k8kl6"]
+[ext_resource type="Script" uid="uid://m0stwo6k1mel" path="res://Resources/Movimentacao/MovimentoOnda.gd" id="2_qhwp8"]
+[ext_resource type="Texture2D" uid="uid://b08mf7jgyabs3" path="res://Assets/Naves/inimigo_1.png" id="4_qhwp8"]
+
+[sub_resource type="Resource" id="Resource_qhwp8"]
+script = ExtResource("2_qhwp8")
+metadata/_custom_type_script = "uid://m0stwo6k1mel"
+
+[resource]
+script = ExtResource("1_gsowc")
+nome = "basico_lv1"
+sprite_texture = ExtResource("4_qhwp8")
+vida_maxima = 6
+padrao_movimento = SubResource("Resource_qhwp8")
+cena_tiro = ExtResource("1_k8kl6")
+metadata/_custom_type_script = "uid://bbexuwtrd6s16"

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cxsq7fm6x2fvd"]
+
+[ext_resource type="Script" uid="uid://de8fmkp4pkk72" path="res://Scripts/xp_orbe.gd" id="1_h630q"]
+[ext_resource type="Texture2D" uid="uid://blsj4ccxv6uef" path="res://Assets/Efeitos/xp.png" id="2_g3ot2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pevy1"]
+radius = 7.0
+
+[node name="XpOrbe" type="Area2D" unique_id=1929840553]
+z_index = 20
+script = ExtResource("1_h630q")
+velocidade_massa = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1364496965]
+texture = ExtResource("2_g3ot2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083798563]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_pevy1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

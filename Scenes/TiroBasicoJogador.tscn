@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dcjb1tj25mb8g"]
+
+[ext_resource type="Script" uid="uid://d1cyr2455v8m0" path="res://Scripts/tiro_básico_jogador.gd" id="1_yqe2q"]
+[ext_resource type="Texture2D" uid="uid://k641041rq03b" path="res://Assets/Efeitos/projetil_basico_jogador.png" id="2_f4w0r"]
+[ext_resource type="Shader" uid="uid://dywucakdth0y3" path="res://Shaders/TiroBasicoJogador.gdshader" id="3_f4w0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5dvk"]
+size = Vector2(6, 27)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_adyok"]
+shader = ExtResource("3_f4w0r")
+shader_parameter/cor_nucleo = Color(1, 1, 1, 1)
+shader_parameter/cor_borda = Color(0, 0.6, 2.5, 1)
+shader_parameter/espessura_nucleo = 0.25
+shader_parameter/suavidade_borda = 0.8
+
+[node name="TiroBásicoJogador" type="Area2D" unique_id=946806041]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_yqe2q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=898931972]
+visible = false
+texture = ExtResource("2_f4w0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=50693552]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_c5dvk")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=841743825]
+material = SubResource("ShaderMaterial_adyok")
+points = PackedVector2Array(0, 0, 0, 30)
+width = 5.0
+texture_mode = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
